@@ -1,0 +1,31 @@
+name: CI - Feature Selection Pipeline
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  feature-selection-pip:
+    name: Feature Selection
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: [3.14]
+    
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      
+      - name: Setup python 
+        uses: actions/setup-python@v4
+        with:
+           python-version: ${{ matrix.python }}
+
+      - name: Install project dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Run Script
+        run: |
+           python feature_selection.py
